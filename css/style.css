@@ -91,6 +91,7 @@ input:focus, select:focus, textarea:focus {
   background: var(--card-2); color: var(--text);
   border: 1px solid var(--line); border-radius: 10px;
   padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer;
+  white-space: nowrap; flex: none;
 }
 .btn:hover { border-color: var(--gold); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -126,7 +127,7 @@ input:focus, select:focus, textarea:focus {
 .board-head {
   display: flex; gap: 10px; align-items: center; justify-content: space-between;
 }
-.current-step { font-weight: 700; font-size: 1rem; }
+.current-step { font-weight: 700; font-size: 1rem; min-width: 0; }
 .current-step .cs-blue { color: var(--blue); }
 .current-step .cs-red { color: var(--red); }
 .current-step .cs-done { color: var(--ok); }
@@ -148,13 +149,12 @@ input:focus, select:focus, textarea:focus {
 }
 .side-red h4 { text-align: right; }
 
-.ban-row { display: flex; gap: 6px; flex-wrap: wrap; }
-.side-red .ban-row { justify-content: flex-end; }
+.ban-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .slot {
   position: relative; border: 1px solid var(--line); border-radius: 10px;
   background: var(--bg-2); overflow: hidden;
 }
-.slot.ban { width: 52px; height: 52px; flex: none; }
+.slot.ban { width: 100%; aspect-ratio: 1; }
 .slot.pick { display: flex; align-items: center; gap: 9px; padding: 6px 8px; margin-bottom: 6px; min-height: 56px; }
 .side-red .slot.pick { flex-direction: row-reverse; text-align: right; }
 .slot.current { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(200, 170, 110, .45); animation: pulse 1.6s ease-in-out infinite; }
@@ -222,7 +222,7 @@ input:focus, select:focus, textarea:focus {
 .pool-hint { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
 .pool-grid {
   display: grid; gap: 8px; margin-top: 10px;
-  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
   padding-right: 2px;
 }
 .tile {
@@ -234,8 +234,9 @@ input:focus, select:focus, textarea:focus {
 .tile img { width: 48px; height: 48px; border-radius: 8px; display: block; margin: 0 auto; }
 .tile .icon-fallback { width: 48px; height: 48px; border-radius: 8px; margin: 0 auto; }
 .tile .tile-name {
-  display: block; margin-top: 4px; font-size: .68rem; font-weight: 600;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block; margin-top: 4px; font-size: .66rem; font-weight: 600;
+  line-height: 1.15; min-height: 2.3em;
+  overflow-wrap: anywhere;
 }
 .tile .tile-badge {
   position: absolute; top: 3px; right: 3px; z-index: 2;

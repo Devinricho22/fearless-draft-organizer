@@ -122,7 +122,7 @@
       var step = L.DRAFT_ORDER[current];
       cs.innerHTML = "Game " + (state.activeGame + 1) + " · " +
         '<span class="cs-' + step.side + '">' + esc(teamName(step.side)) + "</span> " +
-        stepLabel(current).toLowerCase() + " — tap a champion below";
+        stepLabel(current).toLowerCase() + " — tap a champion in the pool";
     }
     document.getElementById("undoStep").disabled = L.lastFilledStepIndex(g) === -1;
 
